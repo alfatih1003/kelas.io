@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7 AE 1 — Pixel Class</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+        :root {
+            --bg: #10152b;
+            --panel: #1c2545;
+            --white: #f4f5ff;
+            --muted: #aab5dc;
+            --yellow: #ffdc62;
+            --cyan: #58e6ff;
+            --pink: #ff78bd;
+            --green: #76ed9c;
+            --red: #ff7777;
+            --purple: #b99aff;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            background-image:
+                linear-gradient(rgba(88, 230, 255, .045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(88, 230, 255, .045) 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--white);
+            font-family: 'VT323', monospace;
+            font-size: 23px;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        header {
+            padding: 18px 5%;
+            background: #151d38;
+            border-bottom: 4px solid var(--cyan);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-family: 'Press Start 2P';
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--yellow);
+            text-shadow: 3px 3px #a34d87;
+        }
+
+        .header-tag {
+            color: var(--cyan);
+            font-size: 20px
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 28px 18px 60px;
+        }
+
+        .screen {
+            display: none;
+            animation: appear .25s ease
+        }
+
+        .screen.active {
+            display: block
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        h1 {
+            font-family: 'Press Start 2P';
+            font-size: clamp(18px, 4vw, 28px);
+            line-height: 1.7;
+            color: var(--yellow);
+        }
+
+        h2 {
+            font-family: 'Press Start 2P';
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--cyan);
+        }
+
+        h3 {
+            color: var(--pink);
+            font-size: 25px
+        }
+
+        p {
+            line-height: 1.3
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .hero {
+            padding: 30px 22px;
+            background: linear-gradient(135deg, #26345b, #342653);
+            border: 4px solid var(--pink);
+            box-shadow: 7px 7px 0 #090d1c;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: #dce4ff
+        }
+
+        .pixel-btn {
+            border: 3px solid #fff;
+            padding: 12px 16px;
+            color: #10152b;
+            background: var(--yellow);
+            box-shadow: 4px 4px 0 #090d1c;
+            font-weight: bold;
+            transition: .12s;
+        }
+
+        .pixel-btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 #090d1c;
+            filter: brightness(1.1);
+        }
+
+        .pixel-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: none;
+        }
+
+        .btn-cyan {
+            background: var(--cyan)
+        }
+
+        .btn-pink {
+            background: var(--pink)
+        }
+
+        .btn-green {
+            background: var(--green)
+        }
+
+        .btn-purple {
+            background: var(--purple)
+        }
+
+        .btn-red {
+            background: var(--red)
+        }
+
+        .btn-dark {
+            background: #34436c;
+            color: white;
+            border-color: var(--cyan)
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+        }
+
+        .menu-card {
+            min-height: 130px;
+            padding: 20px;
+            background: var(--panel);
+            border: 3px solid var(--cyan);
+            box-shadow: 5px 5px 0 #090d1c;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--yellow);
+        }
+
+        .menu-card .symbol {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .menu-card strong {
+            font-size: 27px;
+            color: var(--yellow);
+        }
+
+        .menu-card small {
+            display: block;
+            color: var(--muted);
+            margin-top: 7px;
+            font-size: 19px;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 3px solid var(--cyan);
+            padding: 20px;
+            box-shadow: 5px 5px 0 #090d1c;
+            margin-bottom: 18px;
+        }
+
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+        }
+
+        .member {
+            display: flex;
+            align-items: center;
+            background: #26345b;
+            border: 2px solid #596b9d;
+            padding: 14px;
+            text-align: left;
+            color: white;
+            width: 100%;
+            min-height: 65px;
+            transition: .15s;
+        }
+
+        .member:hover {
+            border-color: var(--cyan);
+            transform: translateY(-2px);
+        }
+
+        .member.selected {
+            border: 3px solid var(--yellow);
+            background: #39466e;
+        }
+
+        .member-name {
+            font-size: 22px;
+            line-height: 1.2;
+        }
+
+        .search {
+            width: 100%;
+            padding: 12px;
+            background: #101a35;
+            border: 2px solid var(--cyan);
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .field {
+            margin: 12px 0
+        }
+
+        .field label {
+            display: block;
+            color: var(--yellow);
+            margin-bottom: 6px;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            padding: 12px;
+            background: #101a35;
+            color: white;
+            border: 2px solid #7185bd;
+            outline: none;
+        }
+
+        .field input:focus,
+        .field textarea:focus {
+            border-color: var(--yellow);
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+        }
+
+        .status {
+            padding: 18px 8px;
+            border: 3px solid #fff;
+            color: #10152b;
+            font-weight: bold;
+            transition: .12s;
+            font-size: 24px;
+        }
+
+        .status:hover {
+            transform: translateY(-3px)
+        }
+
+        .status.selected {
+            outline: 4px solid var(--yellow);
+            outline-offset: 2px;
+            transform: translateY(-3px);
+        }
+
+        .hadir {
+            background: #75e99a
+        }
+
+        .telat {
+            background: #ffbd62
+        }
+
+        .izin {
+            background: #75dfff
+        }
+
+        .sakit {
+            background: #b99aff
+        }
+
+        .alpa {
+            background: #ff7777
+        }
+
+        .teacher-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .teacher {
+            padding: 16px;
+            background: #26345b;
+            border: 2px solid var(--purple);
+            color: white;
+            text-align: left;
+            box-shadow: 3px 3px 0 #090d1c;
+        }
+
+        .teacher:hover {
+            border-color: var(--yellow);
+            transform: translateY(-2px);
+        }
+
+        .teacher strong {
+            display: block;
+            color: var(--yellow);
+            font-size: 25px;
+        }
+
+        .teacher span {
+            color: #cbd5ff
+        }
+
+        .record {
+            padding: 13px;
+            margin: 10px 0;
+            background: #26345b;
+            border-left: 5px solid var(--cyan);
+        }
+
+        .record strong {
+            color: var(--yellow)
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 3px 9px;
+            color: #10152b;
+            font-weight: bold;
+        }
+
+        .pill.hadir {
+            background: #75e99a
+        }
+
+        .pill.telat {
+            background: #ffbd62
+        }
+
+        .pill.izin {
+            background: #75dfff
+        }
+
+        .pill.sakit {
+            background: #b99aff
+        }
+
+        .pill.alpa {
+            background: #ff7777
+        }
+
+        .notice {
+            background: #26345b;
+            padding: 15px;
+            border: 2px dashed var(--yellow);
+            margin: 12px 0;
+        }
+
+        .rating-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .rate {
+            font-size: 30px;
+            padding: 8px 13px;
+            background: #26345b;
+            border: 2px solid #6679ac;
+        }
+
+        .rate.selected {
+            border: 3px solid var(--yellow);
+            background: #43517a;
+        }
+
+        .empty {
+            color: var(--muted);
+            padding: 20px;
+            text-align: center;
+            border: 2px dashed #64749f;
+        }
+
+        hr {
+            border: 0;
+            border-top: 2px dashed #56658f;
+            margin: 20px 0;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 25px;
+            font-size: 19px;
+        }
+
+        .message {
+            margin-top: 12px;
+            color: var(--green)
+        }
+
+        .back {
+            margin-bottom: 18px
+        }
+
+        @media(max-width:600px) {
+            header {
+                padding: 15px
+            }
+
+            .logo {
+                font-size: 10px
+            }
+
+            main {
+                padding: 20px 13px 45px
+            }
+
+            .hero {
+                padding: 22px 15px
+            }
+
+            .panel {
+                padding: 14px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">7 AE 1<br>PIXEL CLASS</div>
+        <div class="header-tag">AL WILDAN 22 MAKASSAR</div>
+    </header>
+
+    <main>
+
+        <!-- HOME -->
+        <section id="home" class="screen active">
+            <div class="hero">
+                <h1>WELCOME TO<br>7 AE 1!</h1>
+                <p>Class portal 7 AE 1 — tempat melihat anggota kelas, mengisi absensi, dan mendapatkan informasi kelas
+                </p>
+                <p style="color:var(--yellow)">PLAYER: AL FATIH</p>
+            </div>
+
+            <h2>SELECT YOUR MODE</h2>
+
+            <div class="menu-grid">
+                <div class="menu-card" onclick="showPage('members')">
+                    <span class="symbol">▦</span>
+                    <strong>Anggota</strong>
+                    <small>Lihat daftar anggota kelas</small>
+                </div>
+
+                <div class="menu-card" onclick="startAttendance()">
+                    <span class="symbol">✎</span>
+                    <strong>Absensi Murid</strong>
+                    <small>Isi kehadiran harian</small>
+                </div>
+
+                <div class="menu-card" onclick="showPage('teachers')">
+                    <span class="symbol">▣</span>
+                    <strong>Dashboard Guru</strong>
+                    <small>Guru melihat data absensi</small>
+                </div>
+
+                <div class="menu-card" onclick="showPage('parents')">
+                    <span class="symbol">▤</span>
+                    <strong>Orang Tua</strong>
+                    <small>Lihat riwayat kehadiran anak</small>
+                </div>
+
+                <div class="menu-card" onclick="showPage('announcements')">
+                    <span class="symbol">!</span>
+                    <strong>Pengumuman</strong>
+                    <small>Informasi kelas 7 AE 1</small>
+                </div>
+
+                <div class="menu-card" onclick="showPage('rating')">
+                    <span class="symbol">★</span>
+                    <strong>Rating</strong>
+                    <small>Berikan penilaian website</small>
+                </div>
+            </div>
+
+            <div class="panel" style="margin-top:25px">
+                <h2>CLASS INFORMATION</h2>
+                <p>Wali Kelas: <strong style="color:var(--yellow)">Syamsul Bahri HS</strong></p>
+                <p>Sekolah: Al Wildan 22 Makassar</p>
+                <p>Class: 7 AE 1</p>
+                <p>Created by: Al Fatih</p>
+            </div>
+        </section>
+
+        <!-- ANGGOTA -->
+        <section id="members" class="screen">
+            <button class="pixel-btn btn-dark back" onclick="showPage('home')">← KEMBALI</button>
+            <h1>CLASS MEMBERS</h1>
+            <p class="muted">Daftar anggota kelas 7 AE 1</p>
+            <input class="search" id="memberSearch" placeholder="Cari nama anggota..." oninput="renderMembers()">
+            <div id="memberList" class="member-grid"></div>
+        </section>
+
+        <!-- ABSENSI PILIH NAMA -->
+        <section id="attendance" class="screen">
+            <button class="pixel-btn btn-dark back" onclick="showPage('home')">← KEMBALI KE MENU</button>
+            <h1>STUDENT ATTENDANCE</h1>
+
+            <div class="panel">
+                <h2>STEP 01 — PILIH NAMAMU</h2>
+                <p class="muted">Pilih nama sendiri untuk melanjutkan ke halaman keterangan kehadiran</p>
+                <input class="search" id="attendanceSearch" placeholder="Cari nama..."
+                    oninput="renderAttendanceMembers()">
+                <div id="attendanceMembers" class="member-grid"></div>
+            </div>
+        </section>
+
+        <!-- ABSENSI PILIH STATUS -->
+        <section id="attendanceStatus" class="screen">
+            <button class="pixel-btn btn-dark back" onclick="backToName()">← KEMBALI PILIH NAMA</button>
+            <h1>ATTENDANCE STATUS</h1>
+
+            <div class="panel">
+                <h2>STEP 02 — KETERANGAN KEHADIRAN</h2>
+                <p>Nama murid:</p>
+                <h2 id="chosenStudent" style="color:var(--yellow)"></h2>
+
+                <div class="field">
+                    <label>Tanggal absensi</label>
+                    <input type="date" id="attendanceDate">
+                </div>
+
+                <div class="field">
+                    <label>Pilih keterangan kehadiran</label>
+                    <div class="status-grid" id="statusChoices">
+                        <button class="status hadir" data-status="Hadir">HADIR</button>
+                        <button class="status telat" data-status="Telat">TELAT</button>
+                        <button class="status izin" data-status="Izin">IZIN</button>
+                        <button class="status sakit" data-status="Sakit">SAKIT</button>
+                        <button class="status alpa" data-status="Alpa">ALPA</button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Catatan (opsional)</label>
+                    <textarea id="attendanceNote" rows="2" placeholder="Tulis catatan jika diperlukan..."></textarea>
+                </div>
+
+                <button class="pixel-btn btn-green" id="saveAttendanceBtn" onclick="submitAttendance()">SIMPAN
+                    ABSENSI</button>
+                <p id="attendanceMessage" class="message"></p>
+            </div>
+        </section>
+
+        <!-- GURU -->
+        <section id="teachers" class="screen">
+            <button class="pixel-btn btn-dark back" onclick="showPage('home')">← KEMBALI</button>
+            <h1>TEACHER ROOM</h1>
+            <p class="muted">Pilih guru untuk melihat data absensi kelas</p>
+
+            <div id="teacherList" class="teacher-grid"></div>
+
+            <div id="teacherDashboard" style="display:none;margin-top:25px">
+                <div class="panel">
+                    <button class="pixel-btn btn-dark" onclick="closeTeacher()">← DAFTAR GURU</button>
+                    <h2 id="teacherTitle" style="margin-top:20px">DASHBOARD</h2>
+
+                    <div class="field">
+                        <label>Filter tanggal</label>
+                        <input type="date" id="teacherDate" onchange="renderTeacherRecords()">
+                    </div>
+
+                    <div id="teacherStats"></div>
+                    <div id="teacherRecords"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ORANG TUA: PILIH ANAK -->
+        <section id="parents" class="screen">
+            <button class="pixel-btn btn-dark back" onclick="showPage('home')">← KEMBALI</button>
+            <h1>PARENT ROOM</h1>
+            <p class="muted">Pilih nama anak untuk membuka riwayat absensinya</p>
+
+            <div class="panel">
+                <h2>PILIH NAMA ANAK</h2>
+                <input class="search" id="parentSearch" placeholder="Cari nama murid..."
+                    oninput="renderParentMembers()">
+                <div id="parentMembers" class="member-grid"></div>
+            </div>
+        </section>
+
+        <!-- ORANG TUA: RIWAYAT ANAK -->
+        <section id="parentHistoryScreen" class="screen">
+            <button class="pixel-btn btn-dark back" onclick="showPage('parents')">← KEMBALI KE DAFTAR NAMA</button>
+            <h1>ATTENDANCE HISTORY</h1>
+
+            <div class="panel">
+                <h2>RIWAYAT ABSENSI ANAK</h2>
+                <h2 id="parentChildName" style="color:var(--yellow)"></h2>
+                <div id="parentSummary"></div>
+                <div id="parentHistory"></div>
+            </div>
+        </section>
+
+        <!-- PENGUMUMAN -->
+        <section id="announcements" class="screen">
+            <button class="pixel-btn btn-dark back" onclick="showPage('home')">← KEMBALI</button>
+            <h1>CLASS NEWS</h1>
+
+            <div class="panel">
+                <h2>PENGUMUMAN KELAS</h2>
+                <div id="announcementList"></div>
+                <hr>
+
+                <h3>Tambah pengumuman</h3>
+                <div class="field">
+                    <label>Judul pengumuman</label>
+                    <input id="announcementTitle" placeholder="Judul...">
+                </div>
+
+                <div class="field">
+                    <label>Isi pengumuman</label>
+                    <textarea id="announcementText" rows="3" placeholder="Tulis pengumuman..."></textarea>
+                </div>
+
+                <button class="pixel-btn btn-pink" onclick="addAnnouncement()">POST PENGUMUMAN</button>
+            </div>
+        </section>
+
+        <!-- RATING -->
+        <section id="rating" class="screen">
+            <button class="pixel-btn btn-dark back" onclick="showPage('home')">← KEMBALI</button>
+            <h1>RATE THE WEBSITE</h1>
+
+            <div class="panel">
+                <h2>BAGAIMANA PENDAPATMU?</h2>
+                <p>Pilih rating yang paling sesuai</p>
+
+                <div class="rating-row" id="ratingChoices">
+                    <button class="rate" data-rating="1">😡</button>
+                    <button class="rate" data-rating="2">😕</button>
+                    <button class="rate" data-rating="3">😐</button>
+                    <button class="rate" data-rating="4">🙂</button>
+                    <button class="rate" data-rating="5">🤩</button>
+                </div>
+
+                <div class="field">
+                    <label>Nama (opsional)</label>
+                    <input id="ratingName" placeholder="Nama kamu...">
+                </div>
+
+                <div class="field">
+                    <label>Komentar (opsional)</label>
+                    <textarea id="ratingComment" rows="3" placeholder="Tulis pendapatmu..."></textarea>
+                </div>
+
+                <button class="pixel-btn btn-green" onclick="submitRating()">KIRIM RATING</button>
+                <p id="ratingMessage" class="message"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>7 AE 1 PIXEL CLASS — AL WILDAN 22 MAKASSAR</footer>
+
+    <!-- FIREBASE LIBRARY -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script>
+        /* ==================================
+           KONFIGURASI FIREBASE
+           ISI DENGAN DATA DARI FIREBASE MILIKMU
+        ================================== */
+
+        const firebaseConfig = {
+            apiKey: "ISI_API_KEY",
+            authDomain: "ISI_PROJECT_ID.firebaseapp.com",
+            projectId: "ISI_PROJECT_ID",
+            storageBucket: "ISI_PROJECT_ID.appspot.com",
+            messagingSenderId: "ISI_MESSAGING_SENDER_ID",
+            appId: "ISI_APP_ID"
+        };
+
+        /* ==================================
+           DATA KELAS
+        ================================== */
+
+        const members = [
+            "Abdul Gifari Budiputra",
+            "Ahmad Dzaky Pradipta",
+            "Akzam Maulana Hafidzriadi",
+            "Al Fatih Iman Alamsyah",
+            "Andi Al Ayyubi Abdurrahman Sudirman",
+            "Muhammad Faizal Al Idrus",
+            "Muhammad Al Ghazali Putra Adfi",
+            "Muhammad Rafa Azka Ridwan",
+            "Muhammad Zhafran Khairy",
+            "Nabil Raja Maulana Abdul Hakim",
+            "Raihan Satria Assad",
+            "Rasyidan Syauqi Iqtida"
+        ];
+
+        const teachers = [
+            { name: "Ustad Takdir", subject: "English Teacher" },
+            { name: "Ustad Syam", subject: "Science, Chemistry Teacher" },
+            { name: "Ustadzah Dila", subject: "Math, Physics Teacher" },
+            { name: "Ustad Ahsan", subject: "Arabic Teacher" },
+            { name: "Ustad Muflih", subject: "Akidah Akhlak, Fiqih, SKI Teacher" },
+            { name: "Ustad Aco", subject: "Tahsin Teacher — Khusus hari Kamis" },
+            { name: "Ustad Husni", subject: "Tahsin Teacher — Khusus hari Kamis" },
+            { name: "Ustad Umar", subject: "Tahsin Teacher — Khusus hari Kamis" }
+        ];
+
+        /* ==================================
+           DATA DAN VARIABEL
+        ================================== */
+
+        let attendance = JSON.parse(localStorage.getItem("ae1_attendance") || "[]");
+        let announcements = JSON.parse(localStorage.getItem("ae1_announcements") || "[]");
+        let ratings = JSON.parse(localStorage.getItem("ae1_ratings") || "[]");
+
+        let selectedStudent = "";
+        let selectedStatus = "";
+        let selectedParent = "";
+        let selectedRating = 0;
+        let activeTeacher = null;
+
+        let db = null;
+        let firebaseReady = false;
+        let attendanceUnsubscribe = null;
+
+        /* ==================================
+           FIREBASE INITIALIZATION
+        ================================== */
+
+        function validFirebaseConfig() {
+            return firebaseConfig.apiKey !== "ISI_API_KEY" &&
+                firebaseConfig.projectId !== "ISI_PROJECT_ID" &&
+                firebaseConfig.appId !== "ISI_APP_ID";
+        }
+
+        async function initializeFirebase() {
+            if (!validFirebaseConfig()) {
+                console.warn("Firebase belum dikonfigurasi. Absensi sementara disimpan di perangkat ini saja.");
+                updateConnectionMessage();
+                return;
+            }
+
+            try {
+                if (!firebase.apps.length) {
+                    firebase.initializeApp(firebaseConfig);
+                }
+
+                db = firebase.firestore();
+
+                await firebase.auth().signInAnonymously();
+
+                firebaseReady = true;
+
+                attendanceUnsubscribe = db.collection("attendance")
+                    .onSnapshot(snapshot => {
+                        attendance = snapshot.docs.map(doc => doc.data());
+
+                        localStorage.setItem("ae1_attendance", JSON.stringify(attendance));
+
+                        refreshAttendanceViews();
+                    }, error => {
+                        console.error("Gagal mengambil data absensi:", error);
+                        alert("Gagal memuat data absensi dari Firebase. Periksa konfigurasi dan aturan keamanan Firebase.");
+                    });
+
+                updateConnectionMessage();
+
+            } catch (error) {
+                console.error("Firebase error:", error);
+                firebaseReady = false;
+                updateConnectionMessage();
+                alert("Firebase belum berhasil terhubung. Periksa konfigurasi Firebase dan Anonymous Authentication.");
+            }
+        }
+
+        function updateConnectionMessage() {
+            const old = document.getElementById("connectionStatus");
+            if (old) old.remove();
+
+            const status = document.createElement("p");
+            status.id = "connectionStatus";
+            status.style.textAlign = "center";
+            status.style.padding = "8px";
+            status.style.color = firebaseReady ? "var(--green)" : "var(--yellow)";
+            status.textContent = firebaseReady
+                ? "FIREBASE ONLINE — DATA ABSENSI TERSINKRON"
+                : "FIREBASE BELUM TERHUBUNG — DATA LOKAL SAJA";
+
+            document.querySelector("header").after(status);
+        }
+
+        function refreshAttendanceViews() {
+            if (activeTeacher) renderTeacherRecords();
+            if (selectedParent) renderParentHistory();
+        }
+
+        /* ==================================
+           UTILITAS
+        ================================== */
+
+        function saveData() {
+            localStorage.setItem("ae1_attendance", JSON.stringify(attendance));
+            localStorage.setItem("ae1_announcements", JSON.stringify(announcements));
+            localStorage.setItem("ae1_ratings", JSON.stringify(ratings));
+        }
+
+        function today() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        }
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, c => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[c]));
+        }
+
+        function statusClass(status) {
+            return String(status || "").toLowerCase();
+        }
+
+        function showPage(id) {
+            document.querySelectorAll(".screen").forEach(screen => {
+                screen.classList.remove("active");
+            });
+
+            document.getElementById(id).classList.add("active");
+            window.scrollTo(0, 0);
+
+            if (id === "members") renderMembers();
+            if (id === "attendance") renderAttendanceMembers();
+            if (id === "teachers") renderTeachers();
+            if (id === "parents") renderParentMembers();
+            if (id === "announcements") renderAnnouncements();
+        }
+
+        /* ==================================
+           ANGGOTA KELAS
+        ================================== */
+
+        function renderMembers() {
+            const q = (document.getElementById("memberSearch").value || "").toLowerCase();
+
+            const list = members.filter(name => name.toLowerCase().includes(q));
+
+            document.getElementById("memberList").innerHTML = list.map(name => `
+    <div class="member">
+      <div class="member-name">${escapeHTML(name)}</div>
+    </div>
+  `).join("") || '<div class="empty">Nama tidak ditemukan</div>';
+        }
+
+        /* ==================================
+           ABSENSI MURID
+        ================================== */
+
+        function startAttendance() {
+            selectedStudent = "";
+            selectedStatus = "";
+            document.getElementById("attendanceSearch").value = "";
+            showPage("attendance");
+        }
+
+        function renderAttendanceMembers() {
+            const q = (document.getElementById("attendanceSearch").value || "").toLowerCase();
+
+            const list = members.filter(name => name.toLowerCase().includes(q));
+
+            document.getElementById("attendanceMembers").innerHTML = list.map(name => `
+    <button class="member" data-name="${escapeHTML(name)}">
+      <span class="member-name">${escapeHTML(name)}</span>
+    </button>
+  `).join("") || '<div class="empty">Nama tidak ditemukan</div>';
+
+            document.querySelectorAll("#attendanceMembers [data-name]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    selectedStudent = btn.dataset.name;
+                    selectedStatus = "";
+
+                    document.getElementById("chosenStudent").textContent = selectedStudent;
+                    document.getElementById("attendanceDate").value = today();
+                    document.getElementById("attendanceNote").value = "";
+                    document.getElementById("attendanceMessage").textContent = "";
+
+                    document.querySelectorAll("#statusChoices button").forEach(button => {
+                        button.classList.remove("selected");
+                    });
+
+                    showPage("attendanceStatus");
+                });
+            });
+        }
+
+        function backToName() {
+            selectedStatus = "";
+            showPage("attendance");
+        }
+
+        document.querySelectorAll("#statusChoices button").forEach(btn => {
+            btn.addEventListener("click", () => {
+                selectedStatus = btn.dataset.status;
+
+                document.querySelectorAll("#statusChoices button").forEach(button => {
+                    button.classList.remove("selected");
+                });
+
+                btn.classList.add("selected");
+
+                document.getElementById("attendanceMessage").textContent =
+                    "Pilihan: " + selectedStatus;
+            });
+        });
+
+        async function submitAttendance() {
+            const date = document.getElementById("attendanceDate").value;
+            const note = document.getElementById("attendanceNote").value.trim();
+            const msg = document.getElementById("attendanceMessage");
+            const saveButton = document.getElementById("saveAttendanceBtn");
+
+            if (!selectedStudent) {
+                msg.textContent = "Pilih nama terlebih dahulu";
+                return;
+            }
+
+            if (!date) {
+                msg.textContent = "Pilih tanggal absensi";
+                return;
+            }
+
+            if (!selectedStatus) {
+                msg.textContent = "Pilih keterangan kehadiran terlebih dahulu";
+                return;
+            }
+
+            if (!members.includes(selectedStudent)) {
+                msg.textContent = "Nama murid tidak valid";
+                return;
+            }
+
+            const item = {
+                name: selectedStudent,
+                date: date,
+                status: selectedStatus,
+                note: note
+            };
+
+            saveButton.disabled = true;
+            saveButton.textContent = "MENYIMPAN...";
+
+            try {
+                if (firebaseReady && db) {
+                    const docId = date + "__" + encodeURIComponent(selectedStudent);
+
+                    await db.collection("attendance").doc(docId).set(item);
+
+                    msg.textContent = "ABSENSI BERHASIL DISIMPAN KE FIREBASE!";
+                } else {
+                    const index = attendance.findIndex(a =>
+                        a.name === selectedStudent && a.date === date
+                    );
+
+                    if (index >= 0) {
+                        attendance[index] = item;
+                    } else {
+                        attendance.push(item);
+                    }
+
+                    saveData();
+                    msg.textContent = "TERSIMPAN DI PERANGKAT INI. FIREBASE BELUM AKTIF.";
+                    refreshAttendanceViews();
+                }
+
+                setTimeout(() => {
+                    selectedStudent = "";
+                    selectedStatus = "";
+                    showPage("home");
+                }, 1500);
+
+            } catch (error) {
+                console.error(error);
+                msg.textContent = "GAGAL MENYIMPAN ABSENSI. COBA LAGI.";
+            } finally {
+                saveButton.disabled = false;
+                saveButton.textContent = "SIMPAN ABSENSI";
+            }
+        }
+
+        /* ==================================
+           DASHBOARD GURU
+        ================================== */
+
+        function renderTeachers() {
+            document.getElementById("teacherDashboard").style.display = "none";
+            document.getElementById("teacherList").style.display = "grid";
+
+            document.getElementById("teacherList").innerHTML = teachers.map((teacher, index) => `
+    <button class="teacher" data-teacher="${index}">
+      <strong>${escapeHTML(teacher.name)}</strong>
+      <span>${escapeHTML(teacher.subject)}</span>
+    </button>
+  `).join("");
+
+            document.querySelectorAll("[data-teacher]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    openTeacher(Number(btn.dataset.teacher));
+                });
+            });
+        }
+
+        function openTeacher(index) {
+            activeTeacher = teachers[index];
+
+            document.getElementById("teacherList").style.display = "none";
+            document.getElementById("teacherDashboard").style.display = "block";
+            document.getElementById("teacherTitle").textContent =
+                activeTeacher.name + " — ABSENSI";
+
+            document.getElementById("teacherDate").value = today();
+
+            renderTeacherRecords();
+        }
+
+        function closeTeacher() {
+            activeTeacher = null;
+            renderTeachers();
+        }
+
+        function renderTeacherRecords() {
+            if (!activeTeacher) return;
+
+            const date = document.getElementById("teacherDate").value;
+            const records = attendance.filter(item => item.date === date);
+
+            const count = status => records.filter(item => item.status === status).length;
+
+            document.getElementById("teacherStats").innerHTML = `
+    <div class="menu-grid">
+      <div class="record">Hadir: <strong>${count("Hadir")}</strong></div>
+      <div class="record">Telat: <strong>${count("Telat")}</strong></div>
+      <div class="record">Izin: <strong>${count("Izin")}</strong></div>
+      <div class="record">Sakit: <strong>${count("Sakit")}</strong></div>
+      <div class="record">Alpa: <strong>${count("Alpa")}</strong></div>
+    </div>
+  `;
+
+            document.getElementById("teacherRecords").innerHTML = records.length
+                ? records.map(item => `
+      <div class="record">
+        <strong>${escapeHTML(item.name)}</strong><br>
+        <span class="pill ${statusClass(item.status)}">${escapeHTML(item.status)}</span>
+        ${item.note ? `<p>${escapeHTML(item.note)}</p>` : ""}
+      </div>
+    `).join("")
+                : '<div class="empty">Belum ada absensi pada tanggal ini</div>';
+        }
+
+        /* ==================================
+           ORANG TUA — PILIH NAMA ANAK
+        ================================== */
+
+        function renderParentMembers() {
+            const q = (document.getElementById("parentSearch").value || "").toLowerCase();
+
+            const list = members.filter(name => name.toLowerCase().includes(q));
+
+            document.getElementById("parentMembers").innerHTML = list.map(name => `
+    <button class="member" data-parent="${escapeHTML(name)}">
+      <span class="member-name">${escapeHTML(name)}</span>
+    </button>
+  `).join("") || '<div class="empty">Nama tidak ditemukan</div>';
+
+            document.querySelectorAll("#parentMembers [data-parent]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    selectedParent = btn.dataset.parent;
+                    openParentHistory();
+                });
+            });
+        }
+
+        /* ==================================
+           ORANG TUA — BUKA RIWAYAT ANAK
+        ================================== */
+
+        function openParentHistory() {
+            if (!selectedParent) return;
+
+            document.getElementById("parentChildName").textContent = selectedParent;
+
+            showPage("parentHistoryScreen");
+
+            renderParentHistory();
+        }
+
+        function renderParentHistory() {
+            if (!selectedParent) return;
+
+            const records = attendance
+                .filter(item => item.name === selectedParent)
+                .sort((a, b) => b.date.localeCompare(a.date));
+
+            const count = status => records.filter(item => item.status === status).length;
+
+            document.getElementById("parentSummary").innerHTML = `
+    <div class="menu-grid">
+      <div class="record">Hadir: <strong>${count("Hadir")}</strong></div>
+      <div class="record">Telat: <strong>${count("Telat")}</strong></div>
+      <div class="record">Izin: <strong>${count("Izin")}</strong></div>
+      <div class="record">Sakit: <strong>${count("Sakit")}</strong></div>
+      <div class="record">Alpa: <strong>${count("Alpa")}</strong></div>
+    </div>
+  `;
+
+            document.getElementById("parentHistory").innerHTML = records.length
+                ? records.map(item => `
+      <div class="record">
+        <strong>${escapeHTML(item.date)}</strong><br>
+        <span class="pill ${statusClass(item.status)}">${escapeHTML(item.status)}</span>
+        ${item.note ? `<p>Catatan: ${escapeHTML(item.note)}</p>` : ""}
+      </div>
+    `).join("")
+                : '<div class="empty">Belum ada riwayat absensi untuk murid ini</div>';
+        }
+
+        /* ==================================
+           PENGUMUMAN
+        ================================== */
+
+        function addAnnouncement() {
+            const title = document.getElementById("announcementTitle").value.trim();
+            const text = document.getElementById("announcementText").value.trim();
+
+            if (!title || !text) {
+                alert("Isi judul dan pengumuman terlebih dahulu");
+                return;
+            }
+
+            announcements.unshift({
+                title,
+                text,
+                date: today()
+            });
+
+            saveData();
+
+            document.getElementById("announcementTitle").value = "";
+            document.getElementById("announcementText").value = "";
+
+            renderAnnouncements();
+        }
+
+        function renderAnnouncements() {
+            document.getElementById("announcementList").innerHTML = announcements.length
+                ? announcements.map(item => `
+      <div class="notice">
+        <strong style="color:var(--yellow)">${escapeHTML(item.title)}</strong>
+        <p>${escapeHTML(item.text)}</p>
+        <small class="muted">${escapeHTML(item.date)}</small>
+      </div>
+    `).join("")
+                : '<div class="empty">Belum ada pengumuman</div>';
+        }
+
+        /* ==================================
+           RATING
+        ================================== */
+
+        document.querySelectorAll("#ratingChoices button").forEach(btn => {
+            btn.addEventListener("click", () => {
+                selectedRating = Number(btn.dataset.rating);
+
+                document.querySelectorAll("#ratingChoices button").forEach(button => {
+                    button.classList.remove("selected");
+                });
+
+                btn.classList.add("selected");
+            });
+        });
+
+        function submitRating() {
+            if (!selectedRating) {
+                document.getElementById("ratingMessage").textContent =
+                    "Pilih rating terlebih dahulu";
+                return;
+            }
+
+            ratings.push({
+                rating: selectedRating,
+                name: document.getElementById("ratingName").value.trim(),
+                comment: document.getElementById("ratingComment").value.trim(),
+                date: today()
+            });
+
+            saveData();
+
+            document.getElementById("ratingMessage").textContent =
+                "Terima kasih atas rating kamu!";
+
+            document.getElementById("ratingName").value = "";
+            document.getElementById("ratingComment").value = "";
+
+            selectedRating = 0;
+
+            document.querySelectorAll("#ratingChoices button").forEach(button => {
+                button.classList.remove("selected");
+            });
+        }
+
+        /* ==================================
+           MULAI WEBSITE
+        ================================== */
+
+        document.getElementById("attendanceDate").value = today();
+
+        renderMembers();
+        initializeFirebase();
+
+    </script>
+</body>
+
+</html>
